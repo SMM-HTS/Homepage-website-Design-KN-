@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KN - Mental Health Support</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00cec9;
+            --accent: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --background: #f8f9ff;
+            --gradient-primary: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 50%, #00cec9 100%);
+            --gradient-secondary: linear-gradient(135deg, #00cec9 0%, #55efc4 100%);
+            --shadow-light: 0 8px 32px rgba(108, 92, 231, 0.1);
+            --shadow-medium: 0 16px 48px rgba(108, 92, 231, 0.15);
+            --shadow-heavy: 0 24px 64px rgba(108, 92, 231, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+            background: rgba(108, 92, 231, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .nav-menu .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: var(--shadow-light);
+        }
+
+        .nav-menu .btn-primary:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1)"/><stop offset="100%" style="stop-color:rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="300" r="150" fill="url(%23a)"/><circle cx="800" cy="200" r="100" fill="url(%23a)"/><circle cx="600" cy="700" r="120" fill="url(%23a)"/></svg>') center/cover;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--accent);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+            background: linear-gradient(45deg, #ffffff, #f1f2f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: var(--secondary);
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: var(--background);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .mission-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .feature-list li i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .stats-card {
+            background: var(--accent);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .stats-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .stats-label {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .support-banner {
+            background: var(--gradient-primary);
+            color: var(--accent);
+            text-align: center;
+            padding: 5rem 3rem;
+            margin: 4rem 0;
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .support-banner-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .support-banner h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .support-banner p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .support-banner .btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .support-banner .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--accent);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(108, 92, 231, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .card-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            color: var(--secondary);
+            transform: translateX(4px);
+        }
+
+        .testimonial-card {
+            background: var(--accent);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(108, 92, 231, 0.05);
+        }
+
+        .testimonial-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .testimonial-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(108, 92, 231, 0.05);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+        }
+
+        .contact-form {
+            background: var(--accent);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(108, 92, 231, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafbff;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+
+        .stats-section {
+            background: var(--gradient-primary);
+            color: var(--accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-description {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: var(--accent);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            width: 44px;
+            height: 44px;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icons a:hover {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background: var(--gradient-secondary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-light);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                box-shadow: var(--shadow-medium);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .support-banner {
+                padding: 3rem 2rem;
+                margin: 2rem 0;
+            }
+
+            .support-banner h3 {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">KN</div>
+                <div class="logo-text">Mental Health</div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#groups">Support Groups</a></li>
+                <li><a href="#events">Reg/Login</a></li>
+                <li><a href="#insights">Donate</a></li>
+                <li><a href="#community">Events</a></li>
+                <li><a href="#endorsements">Tools & Resources</a></li>
+                <li><a href="#testimonials">Client Testimonials</a></li>
+                <li><a href="#contact">Connect with Excellence</a></li>
+                <li><a href="#register" class="btn-primary">Ready to Transform Your Life?</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header> -->
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Healing Minds, Building Hope</h1>
+                <div class="hero-subtitle">Comprehensive Mental Health Support</div>
+                <p>Professional mental health support and crisis intervention services dedicated to creating safe, supportive environments for healing and growth.</p>
+                <div class="hero-buttons">
+                    <a href="#register" class="btn">
+                        <i class="fas fa-heart"></i>
+                        Get Started
+                    </a>
+                    <a href="#about" class="btn btn-outline">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-content slide-in-left">
+                    <h3>Our Mission</h3>
+                    <p>We are dedicated to providing compassionate, professional mental health support and crisis intervention services. Our mission is to create a safe, supportive environment where individuals can find healing, hope, and the tools they need to thrive.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> 24/7 Crisis Support Available</li>
+                        <li><i class="fas fa-check-circle"></i> Professional Licensed Therapists</li>
+                        <li><i class="fas fa-check-circle"></i> Evidence-Based Treatment Approaches</li>
+                        <li><i class="fas fa-check-circle"></i> Confidential & Safe Environment</li>
+                        <li><i class="fas fa-check-circle"></i> Community Support Networks</li>
+                    </ul>
+                    <a href="#contact" class="btn">
+                        <i class="fas fa-phone"></i>
+                        Get Help Now
+                    </a>
+                </div>
+                <div class="stats-card slide-in-right">
+                    <span class="stats-number" data-count="2847">0</span>
+                    <div class="stats-label">Join Our Elite</div>
+                    <div class="stats-label">Community</div>
+                    <div class="stats-description">Active members in our supportive community</div>
+                    <a href="#register" class="btn" style="margin-top: 2rem;">
+                        <i class="fas fa-user-plus"></i>
+                        Join Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="groups" class="section section-alt">
+        <div class="container">
+            <div class="support-banner fade-in">
+                <div class="support-banner-content">
+                    <h3><i class="fas fa-users"></i> Elite Support Groups</h3>
+                    <p>Connect with others who understand your journey. Our professionally facilitated support groups provide exclusive access to healing communities where transformation happens.</p>
+                    <a href="#contact" class="btn">
+                        <i class="fas fa-crown"></i>
+                        View All Groups
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="support-banner fade-in" style="background: var(--gradient-secondary);">
+                <div class="support-banner-content">
+                    <h3><i class="fas fa-rocket"></i> Ready to Transform Your Life?</h3>
+                    <p>Take the first step towards healing with our comprehensive mental health support program. Join thousands who have found hope and healing.</p>
+                    <a href="#register" class="btn">
+                        <i class="fas fa-arrow-right"></i>
+                        Register Today
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="support-banner fade-in" style="background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);">
+                <div class="support-banner-content">
+                    <h3><i class="fas fa-gift"></i> Invest in Transformation</h3>
+                    <p>Support our mission to provide life-changing mental health services. Every contribution helps us reach more people in need of healing and hope.</p>
+                    <a href="#contact" class="btn">
+                        <i class="fas fa-donate"></i>
+                        Donate Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-calendar-star"></i> Exclusive Events</h2>
+                <p>Join our premium workshops, seminars, and community events designed for transformation and growth</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mindfulness Workshop" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-calendar"></i>
+                            March 15, 2024
+                        </div>
+                        <h4 class="card-title">Advanced Mindfulness Workshop</h4>
+                        <p class="card-description">Master advanced mindfulness techniques for stress management and emotional regulation in this exclusive intensive session.</p>
+                        <a href="#contact" class="card-button">
+                            Reserve Spot <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Leadership Seminar" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-calendar"></i>
+                            March 22, 2024
+                        </div>
+                        <h4 class="card-title">Mental Health Leadership Summit</h4>
+                        <p class="card-description">Elite seminar for understanding advanced mental health strategies and community leadership principles.</p>
+                        <a href="#contact" class="card-button">
+                            Join Summit <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="VIP Circle" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-calendar"></i>
+                            March 29, 2024
+                        </div>
+                        <h4 class="card-title">VIP Community Support Circle</h4>
+                        <p class="card-description">Exclusive discussion group for premium members to share experiences and receive personalized support.</p>
+                        <a href="#contact" class="card-button">
+                            Join Circle <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="section section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-brain"></i> Premium Insights & Updates</h2>
+                <p>Exclusive mental health insights, cutting-edge research, and transformational stories from our elite community</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Anxiety Research" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-lightbulb"></i>
+                            Latest Research
+                        </div>
+                        <h4 class="card-title">Revolutionary Anxiety Management Techniques</h4>
+                        <p class="card-description">Discover breakthrough approaches to managing anxiety in our fast-paced modern world, backed by latest neuroscience research.</p>
+                        <a href="#contact" class="card-button">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Power" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-users"></i>
+                            Success Stories
+                        </div>
+                        <h4 class="card-title">The Transformative Power of Elite Community</h4>
+                        <p class="card-description">How our premium support groups and peer networks accelerate healing and create lasting transformation.</p>
+                        <a href="#contact" class="card-button">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Family Support" class="card-image">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <i class="fas fa-heart"></i>
+                            Family Guide
+                        </div>
+                        <h4 class="card-title">Premium Family Mental Health Resources</h4>
+                        <p class="card-description">Comprehensive guide for families to provide exceptional support for loved ones facing mental health challenges.</p>
+                        <a href="#contact" class="card-button">
+                            Access Guide <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="community" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-crown"></i> Our Premium Community</h2>
+                <p>Exclusive moments from our elite community events, transformational workshops, and premium support sessions</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elite Group Therapy" class="card-image">
+                </div>
+                <div class="card fade-in">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Premium Workshop" class="card-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="endorsements" class="section section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-award"></i> Elite Professional Endorsements</h2>
+                <p>Trusted and endorsed by leading mental health professionals and healthcare institutions worldwide</p>
+            </div>
+            <div class="cards-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">KN provides exceptional community-based mental health support with cutting-edge, evidence-based approaches that set the gold standard in the industry.</div>
+                    <div class="testimonial-author">Dr. Sarah Johnson, MD</div>
+                    <div class="testimonial-role">Clinical Psychologist & Research Director</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">Their comprehensive approach to mental wellness and premium community support represents the pinnacle of modern therapeutic care and intervention.</div>
+                    <div class="testimonial-author">Dr. Michael Chen, MD</div>
+                    <div class="testimonial-role">Board-Certified Psychiatrist</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-star"></i> Client Testimonials</h2>
+                <p>Hear from our community members about their transformational journey to wellness and success</p>
+            </div>
+            <div class="cards-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">KN provided me with world-class support and transformational tools during my most challenging moments. This elite community truly changes lives.</div>
+                    <div class="testimonial-author">Maria S.</div>
+                    <div class="testimonial-role">Community Member Since 2023</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">The premium support groups helped me realize the power of elite community connection. The professional guidance and peer support created lasting transformation.</div>
+                    <div class="testimonial-author">James R.</div>
+                    <div class="testimonial-role">Executive & Community Member</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">Thanks to KN's exceptional crisis intervention services and premium support system, I discovered hope and purpose when I thought there was none. Forever grateful for this life-changing experience.</div>
+                    <div class="testimonial-author">Anonymous</div>
+                    <div class="testimonial-role">Transformed Life</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stats-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;"><i class="fas fa-chart-line"></i> Our Exceptional Impact</h2>
+                <p style="color: rgba(255,255,255,0.9);">Transforming lives through premium mental health support and elite crisis intervention services</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-count="2847">0</span>
+                    <div class="stat-label">Elite Members</div>
+                    <div class="stat-description">Premium community members</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-count="150">0</span>
+                    <div class="stat-label">Expert Groups</div>
+                    <div class="stat-description">Professional support groups</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-count="25">0</span>
+                    <div class="stat-label">Master Therapists</div>
+                    <div class="stat-description">Licensed professional staff</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-count="10000">0</span>
+                    <div class="stat-label">Lives Transformed</div>
+                    <div class="stat-description">Successful interventions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-gem"></i> Connect with Excellence</h2>
+                <p>Reach out to our elite team for premium support, exclusive consultations, or to learn more about our transformational services</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Premium Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>24/7 Elite Crisis Hotline</h4>
+                            <p>1-800-MENTAL-H (Premium Support)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>VIP Email Support</h4>
+                            <p>elite@knmental.org</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Executive Wellness Center</h4>
+                            <p>123 Wellness Ave, Mental Health District</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Premium Availability</h4>
+                            <p>24/7 Elite Crisis Support</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem; padding: 2rem; background: rgba(108, 92, 231, 0.05); border-radius: 16px; border-left: 4px solid var(--primary);">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-shield-alt"></i> Emergency Resources</h4>
+                        <p>If you're experiencing a mental health crisis, please call our 24/7 premium hotline or visit your nearest emergency room for immediate professional assistance.</p>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <h3 style="margin-bottom: 2rem; text-align: center; color: var(--primary);"><i class="fas fa-paper-plane"></i> Send Premium Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="service"><i class="fas fa-crown"></i> Service Interest</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="crisis">Emergency Crisis Support</option>
+                                <option value="therapy">Individual Therapy</option>
+                                <option value="group">Elite Support Groups</option>
+                                <option value="consultation">Premium Consultation</option>
+                                <option value="other">Other Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><i class="fas fa-comment"></i> Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Premium Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                
+                        <div class="footer-logo-text">About Us</div>
+                    </div>
+                    <h4>Our Premium Mission</h4>
+                    <p>Providing world-class mental health support and elite crisis intervention services to create an exclusive community of healing, transformation, and hope.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#about">About Excellence</a></p>
+                    <p><a href="#groups">Elite Support Groups</a></p>
+                    <p><a href="#events">Exclusive Events</a></p>
+                    <p><a href="#insights">Premium Insights</a></p>
+                    <p><a href="#community">Our Community</a></p>
+                    <p><a href="#testimonials">Success Stories</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Premium Contact</h4>
+                    <p><i class="fas fa-phone"></i> Elite Crisis Hotline: 1-800-MENTAL-H</p>
+                    <p><i class="fas fa-envelope"></i> VIP Email: elite@knmental.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Executive Wellness Center</p>
+                    <p>123 Wellness Ave, Mental Health District</p>
+                    <p><i class="fas fa-clock"></i> 24/7 Premium Support Available</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Stay Connected</h4>
+                    <p>Subscribe to our exclusive newsletter for premium mental health insights, elite event updates, and transformational resources.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit"><i class="fas fa-crown"></i> Subscribe</button>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </footer>
+
+    <script>
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2500;
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 16);
+        }
+
+        function handleIntersection(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('fade-in')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('slide-in-left')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('slide-in-right')) {
+                        entry.target.classList.add('visible');
+                    }
+                    
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => {
+                        if (!counter.classList.contains('counted')) {
+                            counter.classList.add('counted');
+                            setTimeout(() => animateCounter(counter), 200);
+                        }
+                    });
+                }
+            });
+        }
+
+        const observer = new IntersectionObserver(handleIntersection, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+            animatedElements.forEach(el => observer.observe(el));
+
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            const targetPosition = targetSection.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                        
+                        navMenu.classList.remove('active');
+                    }
+                });
+            });
+
+            document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Thank you for your premium message! Our elite team will get back to you within 24 hours.');
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+
+            document.querySelector('.newsletter-form button').addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = this.previousElementSibling.value;
+                if (email) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        alert('Thank you for subscribing to our exclusive newsletter! Welcome to our premium community.');
+                        this.previousElementSibling.value = '';
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 1500);
+                } else {
+                    alert('Please enter your email address to subscribe.');
+                }
+            });
+
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.backdropFilter = 'blur(25px)';
+                    header.style.boxShadow = 'var(--shadow-light)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.backdropFilter = 'blur(20px)';
+                    header.style.boxShadow = 'none';
+                }
+            });
+
+            const heroButtons = document.querySelectorAll('.hero-buttons .btn');
+            heroButtons.forEach((btn, index) => {
+                setTimeout(() => {
+                    btn.style.animation = `fadeInUp 0.8s ease-out both`;
+                }, index * 200 + 800);
+            });
+        });
+    </script>
+</body>
+</html>
